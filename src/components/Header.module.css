@@ -85,11 +85,13 @@
   font-size: 18px;
   color: var(--color-text);
   text-decoration: none;
+  text-transform: uppercase;
   font-weight: 400;
 }
 
 .navSiteTitle:hover {
   color: var(--color-accent);
+  text-decoration: none;
 }
 
 .menu {
@@ -115,15 +117,20 @@
   font-weight: 700;
   color: var(--color-text);
   text-decoration: none;
+  text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
-.menu a:hover {
+.menu a:hover,
+.menu a:focus,
+.menu a:focus-visible {
   color: var(--color-accent);
+  text-decoration: none;
 }
 
 .navActive {
   color: var(--color-accent) !important;
+  text-decoration: none !important;
 }
 
 .menuBtn {
