@@ -180,15 +180,81 @@ These are TypeScript, not markdown:
 npm run build
 ```
 
-Commit the markdown/assets you changed, then push `main` to publish via GitHub Pages.
+Do **not** push straight to `main` for routine content updates. Open a pull request instead (see below).
+
+## CI/CD and review flow
+
+Publishing is gated by review. Content and code changes go through a PR; only a merge into `main` by a maintainer triggers production deploy.
+
+```text
+edit content/code
+      │
+      ▼
+feature branch ──► open Pull Request into main
+      │
+      ▼
+CI (build) runs automatically on the PR
+      │
+      ▼
+CODEOWNERS / admin reviews and approves
+      │
+      ▼
+admin merges the PR into main
+      │
+      ▼
+Deploy workflow builds and publishes to gh-pages
+```
+
+### Contributor steps (update content)
+
+1. Create a branch from `main`, e.g. `update/news-2026-10`.
+2. Edit the markdown/assets described above.
+3. Run `npm run build` locally.
+4. Push the branch and open a Pull Request into `main`.
+5. Wait for the **CI / Build** check to pass.
+6. Request review from a maintainer listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+7. After approval and merge, GitHub Actions deploys automatically. No extra publish step.
+
+### Maintainer steps (merge → publish)
+
+1. Review the PR diff (content accuracy, broken links, missing images/PDFs).
+2. Confirm CI is green.
+3. Merge the PR into `main` (admins/maintainers only, once branch protection is enabled).
+4. Watch the **Deploy** workflow; the site updates when it finishes.
+
+### Workflows
+
+| Workflow | When it runs | What it does |
+| --- | --- | --- |
+| [CI](.github/workflows/ci.yml) | Every pull request targeting `main` | `npm ci` + production build |
+| [Deploy](.github/workflows/deploy.yml) | Push to `main` (after merge) or manual `workflow_dispatch` | Build and publish `dist/` to `gh-pages` |
+
+Deploy uses the GitHub Environment `github-pages`. Optionally add required reviewers on that environment in **Settings → Environments** for a second approval gate after merge.
+
+### Required GitHub settings (admin, one-time)
+
+Branch protection and Environments cannot be committed as code; a repo admin must set them in the GitHub UI:
+
+1. **Settings → Branches → Add branch ruleset / protection rule** for `main`:
+   - Require a pull request before merging
+   - Require approvals (at least 1)
+   - Require review from Code Owners
+   - Require status checks to pass: select **Build** (from the CI workflow)
+   - Do not allow bypassing the above for admins (recommended)
+   - Optionally: restrict who can push / merge to `main` to admins only
+2. **Settings → Environments → `github-pages`** (created on first Deploy run if missing):
+   - Optional: add required reviewers so deploy waits for an admin click after merge
+3. Update [`.github/CODEOWNERS`](.github/CODEOWNERS) with the real admin/maintainer GitHub usernames or org team (e.g. `@IIS-Lab/webpage-admins`).
+
+Without branch protection, anyone with write access can still push `main` and trigger deploy. Protection is what enforces “review → admin merge → publish”.
 
 ## Deploy
 
-### GitHub Pages (automatic deployment)
+### GitHub Pages
 
-1. Push the repository to GitHub with `main` as the default branch.
+1. Merge a reviewed PR into `main` (or use **Actions → Deploy → Run workflow** only for emergency republish).
 2. Wait for the [Deploy workflow](.github/workflows/deploy.yml) to finish (it publishes `dist/` to the `gh-pages` branch).
-3. Open **Settings → Pages** ([iis-lab Pages settings](https://github.com/Xinrui-Fang/iis-lab/settings/pages)):
+3. Open **Settings → Pages**:
    - **Build and deployment → Source**: **Deploy from a branch**
    - **Branch**: `gh-pages`, folder **`/ (root)`**
    - Save

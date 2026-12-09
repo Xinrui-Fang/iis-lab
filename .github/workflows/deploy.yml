@@ -1,11 +1,11 @@
 name: Deploy
 
+# Publish only after changes land on main (typically via reviewed PR merge).
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-# Push built site to the gh-pages branch (see repo Settings → Pages).
 permissions:
   contents: write
 
@@ -15,7 +15,10 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    name: Build and deploy
     runs-on: ubuntu-latest
+    # Optional second gate: Settings → Environments → github-pages → Required reviewers
+    environment: github-pages
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,6 +45,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to gh-pages branch
+        id: deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
