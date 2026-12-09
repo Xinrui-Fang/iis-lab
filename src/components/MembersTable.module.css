@@ -2,37 +2,58 @@
   width: 100%;
   overflow-x: auto;
   margin: 0 0 1rem;
+  clear: both;
 }
 
 .table {
   width: 100%;
+  border: none;
   border-collapse: collapse;
   border-spacing: 0;
-  table-layout: auto;
+  table-layout: fixed;
+  margin: 0 auto 1rem;
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
-  color: var(--color-text);
+  color: #111;
 }
 
 .table thead th {
   background-color: #d9edf7;
-  color: var(--color-text);
+  color: #111;
   font-family: var(--font-body);
   font-weight: 700;
   font-size: var(--font-size-body);
   text-align: left;
+  text-transform: uppercase;
   vertical-align: middle;
-  padding: 0.5rem;
+  padding: 8px;
+  border: none;
   border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
+  word-break: normal;
+}
+
+.table thead th:nth-child(1) {
+  width: 29.2424%;
+}
+
+.table thead th:nth-child(2) {
+  width: 23.9394%;
+}
+
+.table thead th:nth-child(3) {
+  width: 46.8182%;
 }
 
 .table tbody td {
-  padding: 0.5rem;
+  padding: 8px;
   vertical-align: top;
   text-align: left;
+  border: none;
   border-top: 1px solid #ddd;
+  color: #111;
+  background: none;
+  box-sizing: border-box;
 }
 
 .rowOdd td {
@@ -51,67 +72,54 @@
 .sectionRow td {
   background-color: #fff !important;
   font-weight: 700;
-  padding-top: 1rem;
-  padding-bottom: 0.5rem;
+  padding: 8px;
   border-top: 1px solid #ddd;
 }
 
 .nameCell a {
   font-weight: 700;
   color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 
 .nameCell a:hover {
   color: var(--color-accent-hover);
+  text-decoration: none;
 }
 
 .affiliationCell {
   font-size: var(--font-size-body);
   line-height: 1.6;
-  color: var(--color-text);
+  color: #111;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
+.nameCell {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Keep the real 3-column table on mobile, matching iis-lab.org (no card stack). */
 @media (max-width: 767px) {
-  .table thead {
-    display: none;
+  .wrapper {
+    overflow-x: visible;
   }
 
-  .table tbody tr:not(.sectionRow) {
-    display: block;
-    margin-bottom: 1rem;
-    border: 1px solid #ddd;
-    background: #fff;
+  .table {
+    table-layout: fixed;
+    font-size: 14px;
   }
 
-  .table tbody tr:not(.sectionRow) td {
-    display: block;
-    border: none;
-    padding: 0.35rem 0.75rem;
-    background: transparent !important;
-  }
-
-  .table tbody tr:not(.sectionRow) td::before {
-    content: attr(data-label);
-    display: block;
-    font-weight: 700;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-text-muted);
-    margin-bottom: 0.15rem;
-  }
-
-  .table tbody tr:not(.sectionRow) td:first-child {
-    padding-top: 0.75rem;
-  }
-
-  .table tbody tr:not(.sectionRow) td:last-child {
-    padding-bottom: 0.75rem;
-  }
-
+  .table thead th,
+  .table tbody td,
   .sectionRow td {
-    display: block;
-    border: none;
-    padding: 1rem 0 0.5rem;
+    padding: 6px 4px;
+  }
+
+  .affiliationCell {
+    line-height: 1.5;
   }
 }

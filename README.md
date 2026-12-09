@@ -146,7 +146,15 @@ python3 scripts/scrape-publications.py
 
 Table columns: `nameEn | nameJa | url | affiliation`.
 
+For multi-line affiliations (same as iis-lab.org), put `<br>` between lines in the affiliation cell, e.g. `Dept A<br>Class of 2025`.
+
 Leave `url` blank if there is no personal page. For Koji’s profile page content, edit `src/data/markdown/koji-yatani.md`.
+
+Optional scrape:
+
+```bash
+python3 scripts/scrape-members.py
+```
 
 ### What's up?
 

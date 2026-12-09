@@ -80,7 +80,14 @@ export function MembersTable({ sections }: MembersTableProps) {
                       <JaNameCell row={row} />
                     </td>
                     <td className={styles.affiliationCell} data-label="所属 / AFFILIATION">
-                      {row.affiliation}
+                      {row.affiliation
+                        ? row.affiliation.split(/<br\s*\/?>|\n/).map((line, index, lines) => (
+                            <Fragment key={`${section.title}-${row.nameEn}-aff-${index}`}>
+                              {line}
+                              {index < lines.length - 1 ? <br /> : null}
+                            </Fragment>
+                          ))
+                        : null}
                     </td>
                   </tr>
                 )

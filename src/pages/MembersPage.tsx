@@ -8,8 +8,11 @@ export function MembersPage() {
       <h1 className={styles.pageTitle}>Members</h1>
 
       <div className={styles.intro}>
-        <p>{membersIntro.ja}</p>
-        <p>{membersIntro.en}</p>
+        <p>
+          {membersIntro.ja}
+          <br />
+          {membersIntro.en}
+        </p>
       </div>
 
       <MembersTable sections={memberSections} />
