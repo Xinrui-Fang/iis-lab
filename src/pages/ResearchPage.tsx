@@ -1,5 +1,5 @@
 import { ResearchGrid } from '../components/ResearchGrid'
-import styles from './MembersPage.module.css'
+import styles from './ResearchPage.module.css'
 
 export function ResearchPage() {
   return (
